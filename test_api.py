@@ -63,6 +63,29 @@ def test_bad_pdf():
     assert client.post("/ocr", files={"file": b"%PDF-1.4 broken"}).status_code == 400
 
 
+def test_pdf_without_previews_at_page_limit(monkeypatch):
+    monkeypatch.setattr(api, "MAX_PAGES", 3)
+    engine = Mock()
+    engine.readtext.side_effect = [["Счёт 125"], ["Счёт 126"], ["Счёт 127"]]
+    monkeypatch.setattr(api, "reader", lambda: engine)
+    data = Path(__file__).with_name("example.pdf").read_bytes()
+    response = client.post("/ocr", files={"file": ("sample.pdf", data, "application/pdf")})
+    assert response.status_code == 200
+    assert response.json()["pages"] == [
+        {"text": "Счёт 125"}, {"text": "Счёт 126"}, {"text": "Счёт 127"}
+    ]
+
+
+def test_oversized_pdf_rejected_before_rendering(monkeypatch):
+    data = Path(__file__).with_name("example.pdf").read_bytes()
+    monkeypatch.setattr(api, "LIMIT", len(data) - 1)
+    document = Mock()
+    monkeypatch.setattr(api.pdf, "PdfDocument", document)
+    response = client.post("/ocr", files={"file": ("sample.pdf", data, "application/pdf")})
+    assert response.status_code == 413
+    document.assert_not_called()
+
+
 def test_page_limit(monkeypatch):
     monkeypatch.setattr(api, "MAX_PAGES", 2)
     data = Path(__file__).with_name("example.pdf").read_bytes()
