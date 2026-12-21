@@ -1,0 +1,7 @@
+-r base.txt
+easyocr==1.7.2
+streamlit==1.68.0
+requests>=2.32
+huggingface-hub>=0.30,<2
+llama-cpp-python==0.3.2
+

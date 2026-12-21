@@ -1,0 +1,19 @@
+services:
+  api:
+    image: doclens:local
+    build: .
+    volumes:
+      - models:/models
+    ports:
+      - "127.0.0.1:8000:8000"
+  ui:
+    image: doclens:local
+    depends_on:
+      - api
+    command: python -m streamlit run ui.py --server.address=0.0.0.0 --browser.gatherUsageStats=false
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+volumes:
+  models:
