@@ -67,7 +67,7 @@ git clone https://github.com/DanilProskura/DocLens.git
 cd DocLens
 ```
 
-Пока репозиторий приватный, для клонирования нужен доступ к нему. Если вы скачали архив, распакуйте его и откройте терминал в папке с `api.py`.
+Если вы скачали [ZIP-архив](https://github.com/DanilProskura/DocLens/archive/refs/heads/main.zip), распакуйте его и откройте терминал в папке с `api.py`.
 
 ### Windows · PowerShell
 
