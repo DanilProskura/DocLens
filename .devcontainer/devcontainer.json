@@ -1,0 +1,13 @@
+{
+  "name": "DocLens CPU",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "hostRequirements": {"memory": "16gb"},
+  "forwardPorts": [8501],
+  "portsAttributes": {
+    "8501": {"label": "DocLens", "onAutoForward": "notify"},
+    "8000": {"onAutoForward": "ignore"}
+  },
+  "postCreateCommand": "bash .devcontainer/install.sh",
+  "postStartCommand": "bash .devcontainer/run.sh",
+  "waitFor": "postCreateCommand"
+}
